@@ -1,4 +1,5 @@
 import json
+import uvicorn
 from fastapi import FastAPI, Request, HTTPException
 from requests import create_payment_link
 
@@ -16,4 +17,11 @@ async def successful_webhook(request: Request):
     response = request.json()
     if not response:
         raise HTTPException(status_code=404)
-    print(json.dumps(response, indent=4, ensure_ascii=False))    
+    print(json.dumps(response, indent=4, ensure_ascii=False))
+    
+
+
+if __name__ == '__main__':
+    uvicorn.run(app, host='0.0.0.0', port=8000)    
+    
+    
