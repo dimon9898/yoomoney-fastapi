@@ -19,6 +19,8 @@ async def successful_webhook(request: Request):
         raise HTTPException(status_code=404)
     print(json.dumps(response, indent=4, ensure_ascii=False))
     
+    return {'ok': True}
+    
 
 
 if __name__ == '__main__':
