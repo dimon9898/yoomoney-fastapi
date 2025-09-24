@@ -14,7 +14,7 @@ async def create_payment(amount: float, user_name: str, description: str, return
         }
 @app.post('/webhook')
 async def successful_webhook(request: Request):
-    response = request.json()
+    response = await request.json()
     if not response:
         raise HTTPException(status_code=404)
     print(json.dumps(response, indent=4, ensure_ascii=False))
